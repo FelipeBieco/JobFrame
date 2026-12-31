@@ -1,0 +1,37 @@
+<!--
+titulo: Página não encontrada · JobFrame
+descricao: Esta página não existe. Seus currículos continuam guardados.
+ativo: nenhum
+base: raiz
+css: assets/css/sobre.css
+scripts: dados.js
+-->
+  <main id="conteudo" tabindex="-1" class="sb-pagina">
+    <section class="sb-capa pv-404" aria-labelledby="titulo-pagina">
+      <div class="sb-capa-dentro">
+        <div class="sb-capa-texto">
+          <p class="sb-sobre">Erro 404</p>
+          <h1 class="sb-titulo" id="titulo-pagina">Esta página <em>não existe.</em></h1>
+          <p class="sb-lead">O endereço pode ter mudado ou ter sido digitado errado. Nada do que você escreveu se perdeu: os currículos ficam guardados neste aparelho, não neste endereço.</p>
+          <p class="sb-fim-acoes pv-404-acoes">
+            <a class="jf-botao mc-botao-ouro mc-botao-ouro--cheio jf-botao--grande" href="index.html">Ir para o início</a>
+            <a class="jf-botao mc-botao-ouro jf-botao--grande" href="form.html">Criar currículo</a>
+          </p>
+        </div>
+        <aside class="sb-ficha" aria-labelledby="pv-404-ficha">
+          <p class="pv-404-numero" aria-hidden="true">404</p>
+          <p class="sb-sobre" id="pv-404-ficha">Neste aparelho</p>
+          <p class="sb-ficha-nome" id="pv-404-total">Seus currículos continuam aqui.</p>
+          <p class="sb-ficha-links pv-ficha-links"><a class="jf-botao sb-botao-claro" href="curriculos.html">Abrir Meus currículos</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        var n = JF.dados.listar().length;
+        if (n) document.getElementById('pv-404-total').textContent = n === 1 ? 'Seu currículo continua aqui.' : 'Seus ' + n + ' currículos continuam aqui.';
+      } catch (e) { /* sem armazenamento: fica o texto padrão */ }
+    });
+  </script>

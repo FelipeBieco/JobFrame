@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo — Acessibilidade Universal (JS puro)</title>
+  <link rel="stylesheet" href="exemplo.css">
+  <link rel="stylesheet" href="../../../assets/acessibilidade/acessibilidade.css">
+  <script src="../../../assets/acessibilidade/acessibilidade.js" defer></script>
+  <script defer>
+    // Mesmo app de exemplo do pacote React (exemplo/src/main.jsx), escrito sem framework.
+    // Os testes em ../testes/ são os do pacote original, rodando contra esta versão.
+    document.addEventListener("DOMContentLoaded", () => {
+      const parametros = new URLSearchParams(location.search);
+      let idioma = parametros.get("lang") ?? "pt-BR";
+      document.documentElement.lang = idioma;
+      const IDIOMAS = [["pt-BR", "Português"], ["en", "English"], ["es", "Español"]];
+      const seletorIdioma = () => {
+        const s = document.createElement("select");
+        s.setAttribute("aria-label", "Idioma / Language");
+        s.className = "seletor-idioma";
+        IDIOMAS.forEach(([c, n]) => s.append(new Option(n, c, false, c === idioma)));
+        s.addEventListener("change", () => { idioma = s.value; document.documentElement.lang = idioma; a11y.definirIdioma(idioma); });
+        return s;
+      };
+      // ?cor-do-site: sem tema, o menu descobre a cor do site. ?botao-padrao: o botão fica onde o pacote põe sozinho.
+      const tema = parametros.has("cor-do-site") ? { raio: "12px" } : { primaria: "#0f766e", textoPrimaria: "#ffffff", superficie: "#f0fdfa", superficieHover: "#ccfbf1", borda: "#99f6e4", raio: "12px" };
+      const a11y = Acessibilidade.iniciar({
+        tema, lugarDoBotao: parametros.has("botao-padrao") ? null : ".pular",
+        chaveArmazenamento: "exemplo-a11y", idioma, prancha: ["basico", "escola", "saude", "trabalho"], seletorIdioma,
+      });
+      document.getElementById("abrir").addEventListener("click", () => a11y.abrirPainel());
+      document.getElementById("prancha").addEventListener("click", () => a11y.abrirPrancha());
+      document.getElementById("aviso").addEventListener("click", () => a11y.avisar("Mensagem enviada!", "sucesso"));
+      document.getElementById("abrir").append(Acessibilidade.iconeAcessibilidade({ size: 22 }));
+      const msg = document.getElementById("msg");
+      msg.addEventListener("input", () => { document.querySelector('[data-testid="eco"]').textContent = `Digitado: ${msg.value}`; });
+    });
+  </script>
+</head>
+<body>
+  <a class="pular" href="#sobre">Pular para o conteúdo</a>
+  <div id="root">
+    <header class="topo">
+      <strong>Projeto Exemplo</strong>
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <button type="button" id="abrir" aria-label="Acessibilidade"></button>
+        <button type="button" id="prancha">Prancha</button>
+        <button type="button" id="aviso">Testar aviso</button>
+      </nav>
+    </header>
+    <main class="conteudo">
+      <h1 id="sobre">Página de outro projeto</h1>
+      <p>Este app não sabe nada da Menthoria. O menu de acessibilidade foi adicionado com um único
+        componente e pegou as cores deste projeto. Leia mais na <a href="#contato">página de contato</a>.</p>
+      <div class="cartoes">
+        <article class="cartao"><h2>Visão</h2><p>Contraste, daltonismo e tamanho de fonte.</p></article>
+        <article class="cartao"><h2>Audição</h2><p>Libras, alertas visuais e legendas.</p></article>
+        <article class="cartao"><h2>Comunicação</h2><p>Prancha com símbolos e voz.</p></article>
+      </div>
+      <div class="fileira" data-testid="fileira"><div>Fileira que rola para o lado, como um carrossel de cartões</div></div>
+      <label for="msg" id="contato">Sua mensagem</label>
+      <textarea id="msg" rows="3"></textarea>
+      <p data-testid="eco">Digitado: </p>
+    </main>
+  </div>
+</body>
+</html>

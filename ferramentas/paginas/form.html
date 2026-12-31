@@ -1,0 +1,488 @@
+<!--
+titulo: Criar currículo · JobFrame
+descricao: Monte seu currículo vendo o resultado na hora. Sem cadastro, sem pagar e sem enviar seus dados para lugar nenhum.
+previa: Criar *currículo*
+ativo: criar
+corpo: pagina-editor
+css: assets/css/editor.css
+scripts: dados.js modelos.js exportar.js conferencia.js formulario.js
+pular: Pular para o formulário
+rodape: nao
+navInferior: nao
+-->
+  <main id="conteudo" tabindex="-1" class="jf-painel jf-fundo-escuro">
+    <div class="jf-faixa-etapa">
+      <p class="jf-faixa-texto">Etapa <span id="jf-etapa-num">1</span> de 9 · <strong id="jf-etapa-nome">Pessoal</strong></p>
+      <button type="button" class="jf-botao jf-botao--discreto jf-botao--pequeno" aria-expanded="false" aria-controls="jf-secoes" data-acao="mostrar-etapas">Etapas</button>
+    </div>
+
+    <nav class="jf-trilho" aria-label="Atalhos do editor">
+      <button type="button" class="jf-trilho-botao" data-ir="0" data-trilho="escrever" aria-label="Escrever o currículo" title="Escrever"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button>
+      <button type="button" class="jf-trilho-botao" data-ir="7" data-trilho="modelo" aria-label="Modelo, cor e letra" title="Modelo, cor e letra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5z" fill="currentColor"/></svg></button>
+      <button type="button" class="jf-trilho-botao" data-ir="8" data-trilho="baixar" aria-label="Conferir e baixar" title="Conferir e baixar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></button>
+      <span class="jf-trilho-sep" aria-hidden="true"></span>
+      <a class="jf-trilho-botao" href="curriculos.html" aria-label="Meus currículos" title="Meus currículos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="3" width="13" height="16" rx="1"/><path d="M4 7v13a1 1 0 0 0 1 1h11"/></svg></a>
+      <a class="jf-trilho-botao" href="dicas.html" id="jf-link-dica-trilho" aria-label="Dicas de escrita" title="Dicas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></a>
+    </nav>
+
+    <aside class="jf-secoes" id="jf-secoes" aria-label="Partes do currículo">
+      <div class="jf-doc">
+        <p class="jf-doc-titulo" id="jf-titulo-cv">Meu currículo</p>
+        <p class="jf-doc-info"><a href="curriculos.html">Trocar de currículo</a></p>
+      </div>
+      <nav aria-label="Etapas do currículo">
+        <ol class="jf-etapas" id="jf-etapas-lista">
+            <li><button type="button" class="jf-etapa" data-ir="0"><span class="jf-etapa-num" aria-hidden="true">I</span><span class="jf-etapa-nome">Pessoal</span><small class="jf-etapa-estado" data-estado="0"></small></button></li>
+            <li><button type="button" class="jf-etapa" data-ir="1"><span class="jf-etapa-num" aria-hidden="true">II</span><span class="jf-etapa-nome">Objetivo</span><small class="jf-etapa-estado" data-estado="1"></small></button></li>
+            <li><button type="button" class="jf-etapa" data-ir="2"><span class="jf-etapa-num" aria-hidden="true">III</span><span class="jf-etapa-nome">Experiência</span><small class="jf-etapa-estado" data-estado="2"></small></button></li>
+            <li><button type="button" class="jf-etapa" data-ir="3"><span class="jf-etapa-num" aria-hidden="true">IV</span><span class="jf-etapa-nome">Formação</span><small class="jf-etapa-estado" data-estado="3"></small></button></li>
+            <li><button type="button" class="jf-etapa" data-ir="4"><span class="jf-etapa-num" aria-hidden="true">V</span><span class="jf-etapa-nome">Habilidades</span><small class="jf-etapa-estado" data-estado="4"></small></button></li>
+            <li><button type="button" class="jf-etapa" data-ir="5"><span class="jf-etapa-num" aria-hidden="true">VI</span><span class="jf-etapa-nome">Idiomas</span><small class="jf-etapa-estado" data-estado="5"></small></button></li>
+            <li><button type="button" class="jf-etapa" data-ir="6"><span class="jf-etapa-num" aria-hidden="true">VII</span><span class="jf-etapa-nome">Foto</span><small class="jf-etapa-estado" data-estado="6"></small></button></li>
+            <li><button type="button" class="jf-etapa" data-ir="7"><span class="jf-etapa-num" aria-hidden="true">VIII</span><span class="jf-etapa-nome">Modelo e cor</span><small class="jf-etapa-estado" data-estado="7"></small></button></li>
+            <li><button type="button" class="jf-etapa" data-ir="8"><span class="jf-etapa-num" aria-hidden="true">IX</span><span class="jf-etapa-nome">Baixar</span><small class="jf-etapa-estado" data-estado="8"></small></button></li>
+        </ol>
+      </nav>
+      <div class="jf-andamento">
+        <div class="jf-barra" id="jf-progresso-barra" role="progressbar" aria-label="Progresso do currículo" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1" aria-valuetext="Etapa 1 de 9, Pessoal"><div class="jf-barra-cheia" id="jf-barra-cheia"></div></div>
+        <p class="jf-status-salvo" id="jf-status-salvo" role="status"></p>
+      </div>
+      <div class="jf-secoes-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-acao="guardar-copia">Guardar cópia</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-acao="abrir-copia">Abrir cópia</button>
+        <input type="file" id="jf-arquivo-copia" accept=".json,application/json" hidden>
+      </div>
+    </aside>
+
+    <div class="jf-centro">
+        <form id="resume-form" novalidate autocomplete="on">
+
+          <section class="form-section" data-step="0" aria-labelledby="titulo-etapa-0">
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa I</p>
+            <h2 class="jf-etapa-titulo" id="titulo-etapa-0" tabindex="-1">Informações pessoais</h2>
+            <p class="jf-ajuda">Preencha só o que quiser mostrar. Nenhum campo é obrigatório.</p>
+            <div class="jf-campos">
+              <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo" for="fullName">Nome completo</label><input type="text" id="fullName" data-campo="personal.fullName" autocomplete="name"></div>
+              <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo" for="headline">Cargo ou profissão (opcional)</label><input type="text" id="headline" data-campo="personal.headline" autocomplete="organization-title" placeholder="Ex.: Enfermeira, Desenvolvedor back-end, Auxiliar administrativo" aria-describedby="headline-dica"><p class="jf-dica" id="headline-dica">Aparece embaixo do seu nome.</p></div>
+              <div class="jf-campo"><label class="jf-rotulo" for="email">E-mail</label><input type="email" id="email" data-campo="personal.email" autocomplete="email" inputmode="email" aria-describedby="email-erro"><p class="jf-erro" id="email-erro" hidden>Confira o e-mail: parece faltar o @ ou o domínio.</p></div>
+              <div class="jf-campo"><label class="jf-rotulo" for="phone">Telefone com DDD</label><input type="tel" id="phone" data-campo="personal.phone" autocomplete="tel" inputmode="tel" placeholder="(11) 98765-4321"></div>
+              <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo" for="linkedin">LinkedIn (opcional)</label><input type="text" id="linkedin" data-campo="personal.linkedin" autocomplete="url" inputmode="url" placeholder="linkedin.com/in/seu-nome"></div>
+              <div class="jf-campo"><label class="jf-rotulo" for="neighborhood">Bairro</label><input type="text" id="neighborhood" data-campo="personal.neighborhood"></div>
+              <div class="jf-campo"><label class="jf-rotulo" for="city">Cidade</label><input type="text" id="city" data-campo="personal.city" autocomplete="address-level2"></div>
+              <div class="jf-campo"><label class="jf-rotulo" for="state">Estado</label><input type="text" id="state" data-campo="personal.state" autocomplete="address-level1" placeholder="SP"></div>
+            </div>
+            <details class="jf-mais" data-mais="pessoal">
+              <summary>Mais: site, CNH, disponibilidade e registro profissional</summary>
+              <div class="jf-campos">
+                <div class="jf-campo"><label class="jf-rotulo" for="site">Site, portfólio ou GitHub</label><input type="text" id="site" data-campo="personal.site" inputmode="url" placeholder="Ex.: github.com/seu-nome"></div>
+                <div class="jf-campo"><label class="jf-rotulo" for="site2">Outro link</label><input type="text" id="site2" data-campo="personal.site2" inputmode="url" placeholder="Ex.: Lattes, ORCID, Behance"></div>
+                <div class="jf-campo"><label class="jf-rotulo" for="license">Carteira de motorista (CNH)</label><input type="text" id="license" data-campo="personal.license" aria-describedby="license-dica" maxlength="40" placeholder="Ex.: categoria D · EAR"><p class="jf-dica" id="license-dica">Só a categoria e observações (EAR, MOPP). Nunca o número da carteira.</p></div>
+                <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo" for="availability">Disponibilidade</label><input type="text" id="availability" data-campo="personal.availability" aria-describedby="availability-dica" placeholder="Ex.: Turnos e fins de semana · início imediato"><p class="jf-dica" id="availability-dica">Horários, turnos, viagens, quando pode começar. Os modelos Operacional e Comércio mostram em destaque.</p></div>
+                <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo" for="registro">Registro profissional</label><input type="text" id="registro" data-campo="personal.registro" aria-describedby="registro-dica" placeholder="Ex.: COREN-SP 123.456"><p class="jf-dica" id="registro-dica">Para quem tem conselho de classe: COREN, CRF, CRM, OAB, CREA, CRP, CRC… O modelo Saúde e serviços regulados mostra em destaque.</p></div>
+              </div>
+            </details>
+          </section>
+
+          <section class="form-section" data-step="1" aria-labelledby="titulo-etapa-1" hidden>
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa II</p>
+            <h2 class="jf-etapa-titulo" id="titulo-etapa-1" tabindex="-1">Objetivo ou resumo</h2>
+            <div class="jf-campos">
+              <div class="jf-campo jf-campo--inteiro">
+                <label class="jf-rotulo" for="objective">Em poucas linhas: quem você é e que vaga procura</label>
+                <textarea id="objective" data-campo="objective" rows="5" aria-describedby="objective-dica" placeholder="Ex.: Atendente com 3 anos de experiência em comércio, procurando vaga de recepção ou atendimento ao cliente."></textarea>
+                <p class="jf-dica" id="objective-dica">Duas a quatro frases bastam. <a href="dicas.html#objetivo">Ver exemplos</a>.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section" data-step="2" aria-labelledby="titulo-etapa-2" hidden>
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa III</p>
+            <h2 class="jf-etapa-titulo" id="titulo-etapa-2" tabindex="-1">Experiência</h2>
+            <p class="jf-ajuda">Comece pela mais recente. Ainda não trabalhou? Pode pular: estágio, bico e trabalho voluntário também contam.</p>
+            <div class="jf-lista" data-lista="experience"></div>
+            <button type="button" class="jf-botao jf-botao--tracejado" data-adicionar="experience">+ Adicionar experiência</button>
+            <details class="jf-mais" data-mais="experiencia">
+              <summary>Mais: resultados, pausa na carreira e projetos</summary>
+              <h3 class="jf-subtitulo">Resultados em números</h3>
+              <p class="jf-dica">Até 4. Aparecem em destaque no topo do modelo Executivo e logo depois do objetivo nos outros.</p>
+              <div class="jf-lista" data-lista="results"></div>
+              <button type="button" class="jf-botao jf-botao--tracejado" data-adicionar="results">+ Adicionar resultado</button>
+              <h3 class="jf-subtitulo">Pausa na carreira</h3>
+              <p class="jf-dica">Ficou um tempo fora do mercado? Diga quando e o que fez nesse período. O modelo Volta ao mercado mostra isso com naturalidade, no meio das experiências.</p>
+              <div class="jf-campos">
+                <div class="jf-campo"><label class="jf-rotulo" for="break-period">Período</label><input type="text" id="break-period" data-campo="careerBreak.period" placeholder="Ex.: 2020 – 2024"></div>
+                <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo" for="break-text">O que você fez nesse tempo</label><textarea id="break-text" data-campo="careerBreak.text" rows="2" placeholder="Ex.: Cuidei dos meus filhos e fiz o curso de Excel avançado do Senac."></textarea></div>
+              </div>
+              <h3 class="jf-subtitulo">Projetos e trabalhos</h3>
+              <p class="jf-dica">Projeto pessoal, trabalho de portfólio, TCC. Com link, quem lê pode ver na hora.</p>
+              <div class="jf-lista" data-lista="projects"></div>
+              <button type="button" class="jf-botao jf-botao--tracejado" data-adicionar="projects">+ Adicionar projeto</button>
+            </details>
+          </section>
+
+          <section class="form-section" data-step="3" aria-labelledby="titulo-etapa-3" hidden>
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa IV</p>
+            <h2 class="jf-etapa-titulo" id="titulo-etapa-3" tabindex="-1">Formação</h2>
+            <h3 class="jf-subtitulo">Escola, curso técnico, faculdade</h3>
+            <div class="jf-lista" data-lista="education"></div>
+            <button type="button" class="jf-botao jf-botao--tracejado" data-adicionar="education">+ Adicionar formação</button>
+            <h3 class="jf-subtitulo">Cursos livres e certificações (opcional)</h3>
+            <div class="jf-lista" data-lista="courses"></div>
+            <button type="button" class="jf-botao jf-botao--tracejado" data-adicionar="courses">+ Adicionar curso</button>
+            <details class="jf-mais" data-mais="formacao">
+              <summary>Mais: certificações, publicações e bolsas</summary>
+              <h3 class="jf-subtitulo">Certificações com validade</h3>
+              <div class="jf-lista" data-lista="certifications"></div>
+              <button type="button" class="jf-botao jf-botao--tracejado" data-adicionar="certifications">+ Adicionar certificação</button>
+              <h3 class="jf-subtitulo">Publicações e apresentações</h3>
+              <div class="jf-campos">
+                <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo" for="publications">Uma por linha</label><textarea id="publications" data-campo="publications" rows="4" aria-describedby="publications-dica" placeholder="Ex.: SOBRENOME, N. Título do artigo. Revista, v. 1, 2024."></textarea><p class="jf-dica" id="publications-dica">Artigos, capítulos, apresentações em congressos. Use o formato que a sua área pede (ABNT, APA).</p></div>
+              </div>
+              <h3 class="jf-subtitulo">Bolsas e prêmios</h3>
+              <div class="jf-lista" data-lista="grants"></div>
+              <button type="button" class="jf-botao jf-botao--tracejado" data-adicionar="grants">+ Adicionar bolsa</button>
+            </details>
+          </section>
+
+          <section class="form-section" data-step="4" aria-labelledby="titulo-etapa-4" hidden>
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa V</p>
+            <h2 class="jf-etapa-titulo" id="titulo-etapa-4" tabindex="-1">Habilidades</h2>
+            <div class="jf-campos">
+              <div class="jf-campo jf-campo--inteiro">
+                <label class="jf-rotulo" for="skills">Suas habilidades, separadas por vírgula</label>
+                <textarea id="skills" data-campo="skills" rows="4" aria-describedby="skills-dica" placeholder="Ex.: Pacote Office, atendimento ao público, organização, Photoshop, trabalho em equipe"></textarea>
+                <p class="jf-dica" id="skills-dica">Vale o que você sabe fazer e como você trabalha. Para separar em grupos, use uma linha por grupo: “Linguagens: Python, Go”.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section" data-step="5" aria-labelledby="titulo-etapa-5" hidden>
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa VI</p>
+            <h2 class="jf-etapa-titulo" id="titulo-etapa-5" tabindex="-1">Idiomas</h2>
+            <p class="jf-ajuda">Opcional. Não precisa colocar o português.</p>
+            <div class="jf-lista" data-lista="languages"></div>
+            <button type="button" class="jf-botao jf-botao--tracejado" data-adicionar="languages">+ Adicionar idioma</button>
+          </section>
+
+          <section class="form-section" data-step="6" aria-labelledby="titulo-etapa-6" hidden>
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa VII</p>
+            <h2 class="jf-etapa-titulo" id="titulo-etapa-6" tabindex="-1">Foto (opcional)</h2>
+            <p class="jf-ajuda">Muitas vagas no Brasil não pedem foto. Se colocar, prefira rosto bem iluminado e fundo neutro.</p>
+            <div class="jf-foto">
+              <div class="jf-foto-quadro" id="jf-foto-quadro">
+                <img id="jf-foto-img" alt="Sua foto" hidden>
+                <span class="jf-foto-vazia" id="jf-foto-vazia"><i data-lucide="camera" aria-hidden="true"></i><span>Sem foto</span></span>
+              </div>
+              <div class="jf-foto-acoes">
+                <label class="jf-botao jf-botao--secundario" for="jf-foto-arquivo"><i data-lucide="upload" aria-hidden="true"></i> Escolher foto</label>
+                <input type="file" id="jf-foto-arquivo" class="jf-visualmente-oculto" accept="image/*">
+                <button type="button" class="jf-botao jf-botao--secundario" data-acao="tirar-foto"><i data-lucide="camera" aria-hidden="true"></i> Tirar foto</button>
+                <input type="file" id="jf-foto-camera" accept="image/*" capture="user" hidden>
+                <button type="button" class="jf-botao jf-botao--perigo" data-acao="remover-foto" hidden><i data-lucide="trash-2" aria-hidden="true"></i> Remover foto</button>
+              </div>
+              <p class="jf-dica">A foto é cortada no formato quadrado e reduzida para ficar leve.</p>
+            </div>
+          </section>
+
+          <section class="form-section jf-inspetor" data-step="7" aria-labelledby="titulo-etapa-7" hidden>
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa VIII</p>
+            <h2 class="jf-etapa-titulo" id="titulo-etapa-7" tabindex="-1">Modelo, cor e letra</h2>
+            <p class="jf-ajuda">Troque à vontade: nada do que você escreveu se perde. O papel ao lado mostra o resultado.</p>
+
+            <div class="jf-abas" role="tablist" aria-label="O que mudar">
+              <button type="button" role="tab" id="aba-modelo" aria-controls="painel-modelo" aria-selected="true" data-aba="modelo">Modelo</button>
+              <button type="button" role="tab" id="aba-cor" aria-controls="painel-cor" aria-selected="false" tabindex="-1" data-aba="cor">Cor</button>
+              <button type="button" role="tab" id="aba-letra" aria-controls="painel-letra" aria-selected="false" tabindex="-1" data-aba="letra">Letra</button>
+            </div>
+
+            <div class="jf-aba-painel" id="painel-modelo" role="tabpanel" aria-labelledby="aba-modelo">
+              <div class="jf-destino-rapido">
+                <p class="jf-rotulo" id="jf-destino-rapido-rotulo">Para onde vai? (para recomendar um modelo)</p>
+                <div class="jf-chips" id="jf-destino-rapido" role="group" aria-labelledby="jf-destino-rapido-rotulo">
+                  <button type="button" class="jf-chip" data-destino-rapido="vagas" aria-pressed="false">Sites de vagas</button>
+                  <button type="button" class="jf-chip" data-destino-rapido="email" aria-pressed="false">E-mail</button>
+                  <button type="button" class="jf-chip" data-destino-rapido="imprimir" aria-pressed="false">Impresso</button>
+                  <button type="button" class="jf-chip" data-destino-rapido="whatsapp" aria-pressed="false">WhatsApp</button>
+                </div>
+                <p class="jf-dica" id="jf-recomendado-motivo" aria-live="polite"></p>
+              </div>
+              <div class="jf-filtro-modelos">
+                <label class="jf-visualmente-oculto" for="jf-busca-modelo">Procurar modelo</label>
+                <input type="search" id="jf-busca-modelo" placeholder="Procurar modelo (ex.: saúde, estágio)" autocomplete="off">
+                <div class="jf-chips jf-chips--rolar" id="jf-filtros-modelo" role="group" aria-label="Filtrar modelos"></div>
+                <p class="jf-dica" id="jf-filtro-contagem" aria-live="polite"></p>
+              </div>
+              <div class="jf-modelos" id="jf-modelos" role="radiogroup" aria-label="Modelos de currículo"></div>
+              <p class="jf-rotulo jf-combos-titulo" id="jf-combos-rotulo">Combinações prontas de cor e letra</p>
+              <div class="jf-combos" id="jf-combos" role="group" aria-labelledby="jf-combos-rotulo"></div>
+            </div>
+
+            <div class="jf-aba-painel" id="painel-cor" role="tabpanel" aria-labelledby="aba-cor" hidden>
+              <p class="jf-rotulo" id="jf-cores-rotulo">Cores prontas</p>
+              <div class="jf-cores" data-cores role="group" aria-labelledby="jf-cores-rotulo"></div>
+              <p class="jf-rotulo jf-rotulo--espaco">Cor livre</p>
+              <div class="jf-cor-personalizada">
+                <label class="jf-cor-amostra" for="jf-cor-livre"><input type="color" id="jf-cor-livre" data-cor-livre><span>Escolher outro tom</span></label>
+                <div class="jf-campo jf-campo--hex"><label class="jf-rotulo" for="jf-cor-hex">Código da cor</label><input type="text" id="jf-cor-hex" inputmode="text" maxlength="7" spellcheck="false" placeholder="#1A2947"></div>
+              </div>
+              <div class="jf-contraste" id="jf-contraste" aria-live="polite"></div>
+            </div>
+
+            <div class="jf-aba-painel" id="painel-letra" role="tabpanel" aria-labelledby="aba-letra" hidden>
+              <div class="jf-campo"><label class="jf-rotulo" for="jf-fonte">Letra do currículo</label><select id="jf-fonte" aria-describedby="jf-fonte-dica"></select></div>
+              <p class="jf-fonte-amostra" id="jf-fonte-amostra" aria-hidden="true">Mariana Alves Costa · Analista Financeira</p>
+              <p class="jf-dica" id="jf-fonte-dica">A letra é baixada só quando você escolhe, direto do Google Fonts. No Word, aparece se estiver instalada; senão, o Word usa uma parecida.</p>
+            </div>
+          </section>
+
+          <section class="form-section jf-entrega" data-step="8" aria-labelledby="titulo-etapa-8" hidden>
+            <ol class="jf-tres-passos" aria-label="Passos para entregar">
+              <li id="jf-passo-conferir"><span class="jf-tres-num">01</span> Conferir</li>
+              <li id="jf-passo-destino"><span class="jf-tres-num">02</span> Para onde vai?</li>
+              <li id="jf-passo-baixar"><span class="jf-tres-num">03</span> Baixar</li>
+            </ol>
+            <p class="jf-etapa-sobre" aria-hidden="true">Etapa IX · entrega</p>
+            <h2 class="jf-etapa-titulo jf-entrega-titulo" id="titulo-etapa-8" tabindex="-1">Conferir e baixar</h2>
+
+            <div class="jf-entrega-bloco">
+              <h3 class="jf-entrega-sub"><span class="jf-tres-num">01</span> Conferir</h3>
+              <p class="jf-conferencia-resumo" id="jf-conferencia-resumo" aria-live="polite"></p>
+              <ul class="jf-conferencia-lista" id="jf-conferencia-lista"></ul>
+            </div>
+
+            <div class="jf-entrega-bloco">
+              <h3 class="jf-entrega-sub" id="jf-destinos-titulo"><span class="jf-tres-num">02</span> Para onde vai?</h3>
+              <div class="jf-pilulas" id="jf-destinos" role="radiogroup" aria-labelledby="jf-destinos-titulo">
+                <label class="jf-pilula"><input type="radio" name="destino" value="vagas" checked> Site de vagas</label>
+                <label class="jf-pilula"><input type="radio" name="destino" value="email"> E-mail para o RH</label>
+                <label class="jf-pilula"><input type="radio" name="destino" value="whatsapp"> WhatsApp</label>
+                <label class="jf-pilula"><input type="radio" name="destino" value="imprimir"> Entregar impresso</label>
+                <label class="jf-pilula"><input type="radio" name="destino" value="editar"> Editar depois</label>
+              </div>
+              <p class="jf-destino-texto" id="jf-destino-texto" aria-live="polite"></p>
+              <p class="jf-destino-texto" id="jf-rec-dica"></p>
+            </div>
+
+            <div class="jf-entrega-bloco">
+              <h3 class="jf-entrega-sub"><span class="jf-tres-num">03</span> Baixar</h3>
+              <div class="jf-formatos-lista">
+                <button type="button" class="jf-formato" data-baixar="pdf"><span class="jf-formato-nome">PDF</span><span class="jf-formato-texto"><span class="jf-formato-titulo">PDF <span class="jf-formato-tag" data-tag-formato="pdf"></span></span><span class="jf-formato-desc">Sites de vagas, e-mail, impressão</span></span><span class="jf-formato-seta" aria-hidden="true">↓</span></button>
+                <button type="button" class="jf-formato" data-baixar="word"><span class="jf-formato-nome">Word</span><span class="jf-formato-texto"><span class="jf-formato-titulo">Word <span class="jf-formato-tag" data-tag-formato="word"></span></span><span class="jf-formato-desc">Para editar depois</span></span><span class="jf-formato-seta" aria-hidden="true">↓</span></button>
+                <button type="button" class="jf-formato" data-baixar="png"><span class="jf-formato-nome">PNG</span><span class="jf-formato-texto"><span class="jf-formato-titulo">PNG <span class="jf-formato-tag" data-tag-formato="png"></span></span><span class="jf-formato-desc">Imagem nítida para mensagens</span></span><span class="jf-formato-seta" aria-hidden="true">↓</span></button>
+                <button type="button" class="jf-formato" data-baixar="jpg"><span class="jf-formato-nome">JPG</span><span class="jf-formato-texto"><span class="jf-formato-titulo">JPG <span class="jf-formato-tag" data-tag-formato="jpg"></span></span><span class="jf-formato-desc">Imagem leve para WhatsApp</span></span><span class="jf-formato-seta" aria-hidden="true">↓</span></button>
+              </div>
+              <div class="jf-segunda-via">
+                <button type="button" class="jf-formato jf-formato--copia" data-acao="guardar-copia"><span class="jf-formato-nome">.json</span><span class="jf-formato-texto"><span class="jf-formato-titulo">Guardar uma cópia</span><span class="jf-formato-desc">Para continuar em outro aparelho</span></span><span class="jf-formato-seta" aria-hidden="true">↓</span></button>
+                <div class="jf-segunda-via-links">
+                  <a class="jf-botao jf-botao--secundario jf-botao--pequeno" href="carta.html">Fazer carta de apresentação</a>
+                  <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-acao="apagar">Apagar dados deste aparelho</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="jf-navegacao">
+            <button type="button" class="jf-botao jf-botao--secundario" data-acao="anterior"><span aria-hidden="true">←</span> <span data-rotulo="anterior">Voltar</span></button>
+            <a class="jf-navegacao-dica" id="jf-link-dica" href="dicas.html">Dicas desta etapa</a>
+            <button type="button" class="jf-botao jf-botao--primario" data-acao="proximo"><span data-rotulo="proximo">Próximo</span> <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="jf-atalhos" aria-hidden="true"><span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> próxima etapa</span><span><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> etapa anterior</span></p>
+        </form>
+    </div>
+
+    <aside class="jf-previa" id="jf-previa" aria-labelledby="jf-previa-titulo">
+      <div class="jf-previa-topo">
+        <h2 class="jf-previa-titulo" id="jf-previa-titulo">Prévia ao vivo</h2>
+        <div class="jf-segmento" role="group" aria-label="Como ver o currículo">
+          <button type="button" class="jf-segmento-botao" data-vista="papel" aria-pressed="true">Papel</button>
+          <button type="button" class="jf-segmento-botao" data-vista="texto" aria-pressed="false">Texto (como o RH lê)</button>
+        </div>
+        <button type="button" class="jf-icone-botao jf-previa-fechar" data-acao="fechar-previa" aria-label="Fechar prévia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="jf-previa-mesa">
+        <div class="jf-previa-papel" id="jf-previa-papel">
+          <div class="jf-previa-escala" id="jf-previa-escala">
+            <iframe id="jf-previa-quadro" title="Prévia do currículo" tabindex="-1"></iframe>
+          </div>
+          <div class="jf-pinos" id="jf-pinos" aria-hidden="true"></div>
+        </div>
+        <p class="jf-selo" id="jf-carimbo" hidden aria-hidden="true"><span><b>Pronto</b><small data-carimbo-data></small></span></p>
+        <pre class="jf-previa-texto" id="jf-previa-texto" hidden tabindex="0" aria-label="Texto do currículo, na ordem em que os sistemas das empresas leem"></pre>
+      </div>
+      <p class="jf-previa-paginas" id="jf-previa-paginas" aria-live="polite"></p>
+      <dl class="jf-recibo" id="jf-recibo">
+        <div><dt>Modelo</dt><dd><span id="jf-recibo-modelo"></span> · <button type="button" class="jf-botao jf-botao--link" data-ir="7">trocar</button></dd></div>
+        <div><dt>Páginas</dt><dd id="jf-recibo-paginas">1</dd></div>
+        <div class="jf-recibo-conf"><dt>Conferência</dt><dd id="jf-recibo-conf">—</dd></div>
+        <div><dt>Salvo</dt><dd id="jf-recibo-salvo">neste aparelho</dd></div>
+      </dl>
+    </aside>
+  </main>
+
+  <nav class="jf-barra-celular" aria-label="Navegar entre etapas">
+    <button type="button" class="jf-botao jf-botao--secundario" data-acao="anterior" aria-label="Etapa anterior"><span aria-hidden="true">‹</span></button>
+    <button type="button" class="jf-botao jf-botao--secundario jf-barra-ver" data-acao="abrir-previa" aria-controls="jf-previa" aria-expanded="false"><span data-rotulo="ver">Prévia</span></button>
+    <button type="button" class="jf-botao jf-botao--primario" data-acao="proximo"><span data-rotulo="proximo-curto">Próximo</span> <span aria-hidden="true">›</span></button>
+  </nav>
+
+  <dialog class="jf-dialogo jf-camera" id="jf-camera" aria-labelledby="jf-camera-titulo">
+    <h2 class="jf-dialogo-titulo" id="jf-camera-titulo">Tirar foto</h2>
+    <video id="jf-camera-video" autoplay playsinline muted></video>
+    <p class="jf-camera-msg" id="jf-camera-msg" aria-live="polite"></p>
+    <div class="jf-dialogo-acoes">
+      <button type="button" class="jf-botao jf-botao--secundario" data-camera="cancelar">Cancelar</button>
+      <button type="button" class="jf-botao jf-botao--primario" data-camera="capturar"><i data-lucide="camera" aria-hidden="true"></i> Capturar</button>
+    </div>
+  </dialog>
+
+  <dialog class="jf-dialogo" id="jf-dialogo-pdf" aria-labelledby="jf-pdf-titulo">
+    <h2 class="jf-dialogo-titulo" id="jf-pdf-titulo">Salvar como PDF</h2>
+    <div class="jf-dialogo-texto">
+      <p>Vai abrir a janela de impressão do navegador. Nela:</p>
+      <ol class="jf-passos">
+        <li>Em <strong>Destino</strong> ou <strong>Impressora</strong>, escolha <strong>Salvar como PDF</strong>.</li>
+        <li>No Android, toque em <strong>Salvar como PDF</strong> e no botão PDF. No iPhone, toque em <strong>Compartilhar</strong> e depois em <strong>Salvar em Arquivos</strong>.</li>
+        <li>Se aparecer <strong>Gráficos de plano de fundo</strong>, deixe marcado para manter as cores.</li>
+      </ol>
+    </div>
+    <div class="jf-dialogo-acoes">
+      <button type="button" class="jf-botao jf-botao--secundario" data-pdf="cancelar">Cancelar</button>
+      <button type="button" class="jf-botao jf-botao--primario" data-pdf="ok"><i data-lucide="printer" aria-hidden="true"></i> Abrir impressão</button>
+    </div>
+  </dialog>
+
+  <template id="molde-experience">
+    <fieldset class="jf-item">
+      <legend class="jf-item-legenda">Experiência <span data-numero></span></legend>
+      <div class="jf-campos">
+        <div class="jf-campo"><label class="jf-rotulo">Cargo</label><input type="text" data-campo="title" autocomplete="organization-title"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Empresa ou lugar</label><input type="text" data-campo="company" autocomplete="organization"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Início</label><input type="month" data-campo="startDate"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Fim</label><input type="month" data-campo="endDate"></div>
+        <label class="jf-marcar jf-campo--inteiro"><input type="checkbox" data-campo="current"> Trabalho aqui atualmente</label>
+        <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo">O que você fazia (opcional)</label><textarea data-campo="description" rows="3" placeholder="Ex.: Atendia clientes no caixa e organizava o estoque."></textarea><p class="jf-dica">Comece uma linha com “-” para virar tópico.</p></div>
+      </div>
+      <div class="jf-item-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="subir"><i data-lucide="arrow-up" aria-hidden="true"></i> Subir</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="descer"><i data-lucide="arrow-down" aria-hidden="true"></i> Descer</button>
+        <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-item="remover"><i data-lucide="trash-2" aria-hidden="true"></i> Remover</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="molde-education">
+    <fieldset class="jf-item">
+      <legend class="jf-item-legenda">Formação <span data-numero></span></legend>
+      <div class="jf-campos">
+        <div class="jf-campo"><label class="jf-rotulo">Curso ou nível</label><input type="text" data-campo="degree" placeholder="Ex.: Ensino médio, Técnico em Administração"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Escola ou instituição</label><input type="text" data-campo="school"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Início</label><input type="month" data-campo="startYear"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Conclusão</label><input type="month" data-campo="endYear"></div>
+        <label class="jf-marcar jf-campo--inteiro"><input type="checkbox" data-campo="current"> Ainda estou cursando</label>
+        <div class="jf-campo jf-campo--inteiro jf-so-cursando"><label class="jf-rotulo">Semestre e previsão (opcional)</label><input type="text" data-campo="term" maxlength="80" placeholder="Ex.: 5º semestre · formatura em dez/2027"></div>
+      </div>
+      <div class="jf-item-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="subir"><i data-lucide="arrow-up" aria-hidden="true"></i> Subir</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="descer"><i data-lucide="arrow-down" aria-hidden="true"></i> Descer</button>
+        <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-item="remover"><i data-lucide="trash-2" aria-hidden="true"></i> Remover</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="molde-courses">
+    <fieldset class="jf-item">
+      <legend class="jf-item-legenda">Curso <span data-numero></span></legend>
+      <div class="jf-campos">
+        <div class="jf-campo"><label class="jf-rotulo">Nome do curso</label><input type="text" data-campo="name" placeholder="Ex.: Excel básico"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Onde fez (opcional)</label><input type="text" data-campo="school" placeholder="Ex.: SENAI, Fundação Bradesco"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Carga horária (opcional)</label><input type="text" data-campo="hours" maxlength="16" placeholder="Ex.: 40 h"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Ano (opcional)</label><input type="text" data-campo="year" inputmode="numeric" maxlength="4" placeholder="2025"></div>
+      </div>
+      <div class="jf-item-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="subir"><i data-lucide="arrow-up" aria-hidden="true"></i> Subir</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="descer"><i data-lucide="arrow-down" aria-hidden="true"></i> Descer</button>
+        <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-item="remover"><i data-lucide="trash-2" aria-hidden="true"></i> Remover</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="molde-results">
+    <fieldset class="jf-item">
+      <legend class="jf-item-legenda">Resultado <span data-numero></span></legend>
+      <div class="jf-campos">
+        <div class="jf-campo"><label class="jf-rotulo">Número</label><input type="text" data-campo="number" maxlength="24" placeholder="Ex.: R$ 42 mi, +30%, 600"></div>
+        <div class="jf-campo"><label class="jf-rotulo">O que ele mede</label><input type="text" data-campo="text" placeholder="Ex.: de redução de custo em 3 anos"></div>
+      </div>
+      <div class="jf-item-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="subir"><i data-lucide="arrow-up" aria-hidden="true"></i> Subir</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="descer"><i data-lucide="arrow-down" aria-hidden="true"></i> Descer</button>
+        <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-item="remover"><i data-lucide="trash-2" aria-hidden="true"></i> Remover</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="molde-projects">
+    <fieldset class="jf-item">
+      <legend class="jf-item-legenda">Projeto <span data-numero></span></legend>
+      <div class="jf-campos">
+        <div class="jf-campo"><label class="jf-rotulo">Nome do projeto</label><input type="text" data-campo="name" placeholder="Ex.: Nova marca do Café Serra Azul"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Link (opcional)</label><input type="text" data-campo="link" inputmode="url" placeholder="Ex.: github.com/seu-nome/projeto"></div>
+        <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo">Ferramentas ou tipo (opcional)</label><input type="text" data-campo="tech" placeholder="Ex.: Python · Redis, ou Identidade visual"></div>
+        <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo">O que é e que resultado deu</label><textarea data-campo="description" rows="2" placeholder="Ex.: Biblioteca usada por 300 pessoas; vendas subiram 30%."></textarea></div>
+      </div>
+      <div class="jf-item-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="subir"><i data-lucide="arrow-up" aria-hidden="true"></i> Subir</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="descer"><i data-lucide="arrow-down" aria-hidden="true"></i> Descer</button>
+        <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-item="remover"><i data-lucide="trash-2" aria-hidden="true"></i> Remover</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="molde-certifications">
+    <fieldset class="jf-item">
+      <legend class="jf-item-legenda">Certificação <span data-numero></span></legend>
+      <div class="jf-campos">
+        <div class="jf-campo jf-campo--inteiro"><label class="jf-rotulo">Certificação</label><input type="text" data-campo="name" placeholder="Ex.: ACLS, AWS Certified Developer, NR-35"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Quem emitiu (opcional)</label><input type="text" data-campo="issuer" placeholder="Ex.: American Heart Association"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Ano ou validade (opcional)</label><input type="text" data-campo="valid" placeholder="Ex.: 2024, ou válido até 2026"></div>
+      </div>
+      <div class="jf-item-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="subir"><i data-lucide="arrow-up" aria-hidden="true"></i> Subir</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="descer"><i data-lucide="arrow-down" aria-hidden="true"></i> Descer</button>
+        <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-item="remover"><i data-lucide="trash-2" aria-hidden="true"></i> Remover</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="molde-grants">
+    <fieldset class="jf-item">
+      <legend class="jf-item-legenda">Bolsa <span data-numero></span></legend>
+      <div class="jf-campos">
+        <div class="jf-campo"><label class="jf-rotulo">Bolsa ou prêmio</label><input type="text" data-campo="name" placeholder="Ex.: Bolsa de mestrado, Iniciação científica"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Quem concedeu (opcional)</label><input type="text" data-campo="issuer" placeholder="Ex.: CAPES, CNPq, FAPESP"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Período (opcional)</label><input type="text" data-campo="period" placeholder="Ex.: 2022 – 2024"></div>
+      </div>
+      <div class="jf-item-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="subir"><i data-lucide="arrow-up" aria-hidden="true"></i> Subir</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="descer"><i data-lucide="arrow-down" aria-hidden="true"></i> Descer</button>
+        <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-item="remover"><i data-lucide="trash-2" aria-hidden="true"></i> Remover</button>
+      </div>
+    </fieldset>
+  </template>
+
+  <template id="molde-languages">
+    <fieldset class="jf-item">
+      <legend class="jf-item-legenda">Idioma <span data-numero></span></legend>
+      <div class="jf-campos">
+        <div class="jf-campo"><label class="jf-rotulo">Idioma</label><input type="text" data-campo="name" placeholder="Ex.: Inglês"></div>
+        <div class="jf-campo"><label class="jf-rotulo">Nível</label>
+          <select data-campo="level"><option value="">Escolha</option><option>Básico</option><option>Intermediário</option><option>Avançado</option><option>Fluente</option><option>Nativo</option></select>
+        </div>
+      </div>
+      <div class="jf-item-acoes">
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="subir"><i data-lucide="arrow-up" aria-hidden="true"></i> Subir</button>
+        <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-item="descer"><i data-lucide="arrow-down" aria-hidden="true"></i> Descer</button>
+        <button type="button" class="jf-botao jf-botao--perigo jf-botao--pequeno" data-item="remover"><i data-lucide="trash-2" aria-hidden="true"></i> Remover</button>
+      </div>
+    </fieldset>
+  </template>

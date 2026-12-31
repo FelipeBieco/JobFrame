@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="logo-titulo">
+  <title id="logo-titulo">JobFrame: panda de terno</title>
+  <defs>
+    <clipPath id="dentro"><circle cx="320" cy="320" r="283"/></clipPath>
+  </defs>
+  <!-- medalha: azul profundo com dois anéis dourados -->
+  <circle cx="320" cy="320" r="318" fill="#101A2F"/>
+  <circle cx="320" cy="320" r="300" fill="none" stroke="#BE9261" stroke-width="5"/>
+  <circle cx="320" cy="320" r="287" fill="none" stroke="#BE9261" stroke-width="1.6"/>
+
+  <g clip-path="url(#dentro)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- terno -->
+    <path d="M150 640 C150 470 170 420 236 392 L290 372 L320 380 L350 372 L404 392 C470 420 490 470 490 640 Z"
+          fill="#1A2947" stroke="#BE9261" stroke-width="5"/>
+    <!-- camisa -->
+    <path d="M286 370 L320 452 L354 370 L320 382 Z" fill="#F4EFE8"/>
+    <!-- gravata dourada -->
+    <path d="M308 384 L332 384 L327 402 L313 402 Z" fill="#BE9261"/>
+    <path d="M313 402 L327 402 L338 470 L320 494 L302 470 Z" fill="#BE9261"/>
+    <!-- lapelas -->
+    <path d="M286 368 L256 404 L276 416 L254 432 L320 506" fill="none" stroke="#BE9261" stroke-width="4"/>
+    <path d="M354 368 L384 404 L364 416 L386 432 L320 506" fill="none" stroke="#BE9261" stroke-width="4"/>
+    <!-- botão e bolso -->
+    <circle cx="320" cy="548" r="7" fill="#BE9261"/>
+    <path d="M380 470 L430 466" fill="none" stroke="#BE9261" stroke-width="4"/>
+    <!-- costuras dos ombros -->
+    <path d="M214 470 L216 640 M426 470 L424 640" fill="none" stroke="#BE9261" stroke-width="2" opacity=".55"/>
+  </g>
+
+  <!-- orelhas -->
+  <circle cx="222" cy="186" r="46" fill="#1A2947" stroke="#BE9261" stroke-width="5"/>
+  <circle cx="418" cy="186" r="46" fill="#1A2947" stroke="#BE9261" stroke-width="5"/>
+  <!-- cabeça -->
+  <path d="M320 140 C406 140 442 192 442 252 C442 318 392 356 320 356 C248 356 198 318 198 252 C198 192 234 140 320 140 Z"
+        fill="#F4EFE8" stroke="#BE9261" stroke-width="5"/>
+  <!-- manchas dos olhos -->
+  <ellipse cx="270" cy="250" rx="29" ry="40" transform="rotate(38 270 250)" fill="#1A2947"/>
+  <ellipse cx="370" cy="250" rx="29" ry="40" transform="rotate(-38 370 250)" fill="#1A2947"/>
+  <circle cx="277" cy="243" r="7" fill="#F4EFE8"/>
+  <circle cx="363" cy="243" r="7" fill="#F4EFE8"/>
+  <!-- focinho -->
+  <path d="M298 290 Q320 284 342 290 Q336 306 320 312 Q304 306 298 290 Z" fill="#1A2947"/>
+  <path d="M320 312 L320 326" stroke="#1A2947" stroke-width="5" stroke-linecap="round"/>
+</svg>

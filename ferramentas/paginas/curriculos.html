@@ -1,0 +1,92 @@
+<!--
+titulo: Meus currículos · JobFrame
+descricao: Os currículos guardados neste aparelho. Tenha um para cada vaga, sem cadastro.
+previa: Meus *currículos*
+ativo: curriculos
+css: assets/css/curriculos.css
+scripts: dados.js modelos.js conferencia.js curriculos.js
+-->
+  <main id="conteudo" tabindex="-1" class="mc-pagina">
+    <section class="mc-capa" aria-labelledby="titulo-pagina">
+      <div class="mc-capa-linha">
+        <div>
+          <p class="mc-sobre">Guardados só neste aparelho<span id="jf-contagem"></span></p>
+          <h1 class="mc-titulo" id="titulo-pagina">Meus currículos, <em>um para cada vaga.</em></h1>
+          <p class="mc-lead">Duplique, ajuste o objetivo e a ordem das experiências para a vaga, e mantenha a versão anterior intacta.</p>
+        </div>
+        <div class="mc-capa-acoes">
+          <button type="button" class="jf-botao mc-botao-ouro mc-botao-ouro--cheio" data-acao="novo">+ Novo em branco</button>
+          <button type="button" class="jf-botao mc-botao-ouro" data-acao="guardar-todos">Guardar cópia de todos</button>
+          <input type="file" id="jf-arquivo-copia" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </section>
+
+    <section class="mc-vitrine" id="mc-vitrine" aria-roledescription="carrossel" aria-label="Vitrine dos currículos" hidden>
+      <div class="mc-leque" id="mc-leque" tabindex="0" aria-describedby="mc-leque-ajuda"></div>
+      <p class="jf-visualmente-oculto" id="mc-leque-ajuda">Use as setas para a esquerda e para a direita para trocar o currículo em foco.</p>
+      <div class="mc-nav">
+        <button type="button" class="mc-seta" data-mover="-1" aria-label="Currículo anterior">←</button>
+        <span class="mc-pontos" id="mc-pontos" aria-hidden="true"></span>
+        <span class="mc-posicao" id="mc-posicao" aria-live="polite"></span>
+        <button type="button" class="mc-seta" data-mover="1" aria-label="Próximo currículo">→</button>
+      </div>
+    </section>
+
+    <div class="mc-conteiner">
+      <div class="mc-vista" role="group" aria-label="Como mostrar" id="mc-vista" hidden>
+        <button type="button" data-vista="vitrine" aria-pressed="true">Vitrine</button>
+        <button type="button" data-vista="lista" aria-pressed="false">Só a lista</button>
+      </div>
+
+      <section class="mc-foco" id="mc-foco" aria-labelledby="mc-foco-titulo" hidden>
+        <div class="mc-ficha">
+          <p class="mc-sobre mc-sobre--escuro" id="mc-foco-num"></p>
+          <h2 class="mc-foco-titulo" id="mc-foco-titulo" tabindex="-1"></h2>
+          <p class="mc-foco-vaga" id="mc-foco-vaga"></p>
+          <dl class="mc-dados" id="mc-dados"></dl>
+          <div class="mc-acoes">
+            <button type="button" class="jf-botao jf-botao--primario" data-v="abrir">Abrir no editor</button>
+            <button type="button" class="jf-botao jf-botao--secundario" data-v="duplicar">Duplicar para outra vaga</button>
+            <button type="button" class="jf-botao jf-botao--secundario" data-v="baixar">Conferir e baixar</button>
+          </div>
+          <p class="mc-links">
+            <button type="button" class="jf-botao jf-botao--link" data-v="renomear">Renomear</button>
+            <button type="button" class="jf-botao jf-botao--link" data-v="vaga">Mudar a vaga</button>
+            <button type="button" class="jf-botao jf-botao--link mc-perigo" data-v="apagar">Apagar este</button>
+          </p>
+        </div>
+        <aside class="mc-familia" aria-labelledby="mc-familia-titulo">
+          <h3 class="mc-familia-titulo" id="mc-familia-titulo">Família deste currículo</h3>
+          <p class="mc-familia-ajuda" id="mc-familia-ajuda">De onde ele veio e as versões irmãs. Em cada ligação, o que mudou.</p>
+          <div class="mc-arvore" id="mc-arvore"></div>
+          <button type="button" class="mc-nova-versao" data-v="duplicar" id="mc-nova-versao"></button>
+        </aside>
+      </section>
+
+      <section class="mc-lista" aria-labelledby="titulo-lista" id="mc-lista" hidden>
+        <div class="mc-lista-topo">
+          <h2 class="mc-lista-titulo" id="titulo-lista" tabindex="-1">Todos os currículos</h2>
+          <p class="mc-sobre mc-sobre--escuro">Clique no nome para pôr em foco</p>
+        </div>
+        <table class="mc-tabela">
+          <thead><tr><th scope="col">Nº</th><th scope="col">Currículo</th><th scope="col">Origem</th><th scope="col">Modelo</th><th scope="col">Págs.</th><th scope="col">Conferência</th><th scope="col">Editado</th><th scope="col"><span class="jf-visualmente-oculto">Ações</span></th></tr></thead>
+          <tbody id="jf-versoes"></tbody>
+        </table>
+      </section>
+
+      <section class="mc-vazio" id="jf-vazio" hidden aria-labelledby="mc-vazio-titulo">
+        <h2 class="mc-lista-titulo" id="mc-vazio-titulo">Ainda não há currículos neste aparelho.</h2>
+        <p>Comece um agora, ou abra uma cópia guardada antes (o arquivo que termina em <code>.jobframe.json</code>).</p>
+        <p class="mc-acoes"><a class="jf-botao jf-botao--primario" href="form.html">Criar meu currículo</a><button type="button" class="jf-botao jf-botao--secundario" data-acao="abrir-copia">Abrir uma cópia</button></p>
+      </section>
+
+      <div class="mc-pe" id="mc-pe">
+        <p class="mc-aviso" role="note"><span aria-hidden="true">⚠</span><span><strong>Limpar o navegador apaga tudo daqui.</strong> <span id="mc-ultima-copia"></span> <button type="button" class="jf-botao jf-botao--link" data-acao="guardar-todos">Guardar agora</button></span></p>
+        <p class="mc-pe-links">
+          <button type="button" class="jf-botao jf-botao--link" data-acao="abrir-copia">Abrir uma cópia</button>
+          <button type="button" class="jf-botao jf-botao--link mc-perigo" data-acao="apagar-tudo">Apagar todos</button>
+        </p>
+      </div>
+    </div>
+  </main>

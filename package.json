@@ -1,0 +1,29 @@
+{
+  "name": "jobframe",
+  "private": true,
+  "description": "Ferramentas de desenvolvimento do JobFrame. O site em si não precisa de nada disto: são arquivos estáticos servidos pelo GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "icones": "node ferramentas/gerar-icones.mjs",
+    "paginas": "node ferramentas/montar-paginas.mjs",
+    "acessibilidade": "node ferramentas/acessibilidade/construir.mjs",
+    "vendor": "node ferramentas/copiar-vendor.mjs",
+    "previas": "node ferramentas/gerar-previas.mjs",
+    "construir": "npm run paginas && npm run icones && npm run acessibilidade && npm run vendor && npm run previas",
+    "servir": "node ferramentas/servir.mjs",
+    "testar": "npx playwright test -c testes/playwright.config.js && npx playwright test -c ferramentas/acessibilidade/testes/playwright.config.js",
+    "empacotar": "node ferramentas/empacotar.mjs",
+    "test": "npm run testar"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@fontsource/jost": "^6.0.0",
+    "@fontsource/libre-bodoni": "^6.0.1",
+    "@playwright/test": "^1.63.0",
+    "esbuild": "^0.25.12",
+    "html2canvas": "^1.4.1",
+    "lucide": "^0.468.0",
+    "pdfjs-dist": "^4.10.38",
+    "playwright": "^1.63.0"
+  }
+}

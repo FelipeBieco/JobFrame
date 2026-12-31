@@ -1,0 +1,97 @@
+<!--
+titulo: Privacidade · JobFrame
+descricao: Onde ficam os seus dados no JobFrame, o que sai do seu aparelho e como apagar tudo.
+previa: Seus dados *ficam com você*
+ativo: privacidade
+css: assets/css/sobre.css
+scripts: dados.js
+-->
+  <main id="conteudo" tabindex="-1" class="sb-pagina">
+    <section class="sb-capa" aria-labelledby="titulo-pagina">
+      <div class="sb-capa-dentro">
+        <div class="sb-capa-texto">
+          <p class="sb-sobre">Privacidade</p>
+          <h1 class="sb-titulo" id="titulo-pagina">Seus dados <em>ficam com você.</em></h1>
+          <p class="sb-lead">O JobFrame não tem servidor que guarde currículos. O que você escreve fica no seu navegador, e só sai dele quando você baixa um arquivo.</p>
+        </div>
+        <aside class="sb-ficha" aria-labelledby="pv-ficha-titulo">
+          <p class="sb-sobre" id="pv-ficha-titulo">O que o JobFrame tem sobre você</p>
+          <dl class="sb-ficha-dados pv-ficha-dados">
+            <div><dt>Servidor com seus currículos</dt><dd>nenhum</dd></div>
+            <div><dt>Conta ou cadastro</dt><dd>nenhum</dd></div>
+            <div><dt>Cookies de rastreamento</dt><dd>nenhum</dd></div>
+            <div><dt>Anúncios</dt><dd>nenhum</dd></div>
+            <div><dt>Onde fica o que você escreve</dt><dd>neste navegador</dd></div>
+          </dl>
+          <p class="sb-ficha-links pv-ficha-links"><a class="jf-botao sb-botao-claro" href="#apagar">Apagar tudo</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="sb-conteudo">
+      <section class="sb-secao" aria-labelledby="privacidade">
+        <p class="sb-sobre sb-sobre--escuro">Onde ficam seus dados</p>
+        <h2 class="sb-h2" id="privacidade" tabindex="-1">Guardados <em>no seu aparelho.</em></h2>
+        <p class="sb-lead2">Tudo fica no armazenamento local do navegador (localStorage): só neste aparelho e só neste navegador. Abrir o JobFrame em outro celular ou computador começa do zero.</p>
+        <ul class="pv-chaves">
+          <li class="pv-chave">
+            <p class="sb-projeto-tag">Seus currículos e cartas</p>
+            <code>jobframe_curriculos</code>
+            <p>Para não perder o que você escreveu ao fechar a página.</p>
+          </li>
+          <li class="pv-chave">
+            <p class="sb-projeto-tag">Opções de acessibilidade</p>
+            <code>jobframe-a11y</code> <code>jobframe-a11y-prancha</code>
+            <p>Para lembrar o tamanho de letra, o contraste, as frases da prancha e as outras opções.</p>
+          </li>
+        </ul>
+        <p class="pv-aviso"><strong>Computador compartilhado?</strong> Quem usar este mesmo navegador consegue ver esses dados. Na lan house, na escola ou na biblioteca, <a href="#apagar">apague tudo</a> ao terminar.</p>
+      </section>
+
+      <section class="sb-secao" aria-labelledby="o-que-sai">
+        <p class="sb-sobre sb-sobre--escuro">O que sai do aparelho</p>
+        <h2 class="sb-h2" id="o-que-sai" tabindex="-1">O que fica, <em>e o que conversa com fora.</em></h2>
+        <div class="pv-lados">
+          <div class="pv-lado pv-lado--fica">
+            <h3>Não sai daqui</h3>
+            <ul>
+              <li><strong>O texto do currículo e da carta</strong>, a foto, o telefone e o endereço.</li>
+              <li><strong>Os arquivos que você baixa</strong> (PDF, Word, PNG, JPG e a cópia .json): são feitos no próprio navegador. Ninguém recebe uma cópia.</li>
+            </ul>
+          </div>
+          <div class="pv-lado">
+            <h3>Conversa com outros serviços</h3>
+            <ul>
+              <li><strong>Letras (Google Fonts).</strong> Só o nome da letra é pedido ao Google, nunca o seu texto. Como em qualquer site, o Google recebe o endereço de internet (IP) de quem baixa a letra.</li>
+              <li><strong>Libras (VLibras).</strong> Só se você ligar no menu de acessibilidade: o plugin do Governo Federal é carregado e lê o texto da página para traduzir.</li>
+              <li><strong>Leitura em voz alta.</strong> Usa as vozes instaladas no aparelho sempre que houver uma. Sem voz instalada, o navegador pode usar uma voz pela internet.</li>
+              <li><strong>Hospedagem (GitHub Pages).</strong> Como todo servidor, registra os acessos às páginas. O conteúdo do currículo não passa por ele.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sb-secao" aria-labelledby="contato">
+        <p class="sb-sobre sb-sobre--escuro">Dúvidas e pedidos</p>
+        <h2 class="sb-h2" id="contato" tabindex="-1">Fale com <em>quem faz.</em></h2>
+        <p class="sb-lead2">Como o JobFrame não recebe o que você escreve, não há cópia para consultar, corrigir ou apagar do nosso lado: tudo isso você faz no próprio aparelho. Para qualquer dúvida sobre privacidade, escreva para Felipe Gustavo Bieco.</p>
+        <p class="pv-contato"><a class="jf-pilula jf-pilula--clara" href="mailto:fg.bieco@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>fg.bieco@gmail.com</a></p>
+        <p class="pv-data">Atualizada em 30 de dezembro de 2026.</p>
+      </section>
+
+      <section class="sb-fim pv-fim jf-fundo-escuro" aria-labelledby="apagar">
+        <h2 class="sb-h2" id="apagar" tabindex="-1">Apagar <em>tudo, agora.</em></h2>
+        <p class="sb-fim-acoes"><button type="button" class="jf-botao jf-botao--perigo-cheio jf-botao--grande" id="jf-apagar-tudo">Apagar todos os dados do JobFrame</button></p>
+        <p class="sb-fim-nota">Apaga currículos, cartas e preferências deste navegador, sem volta. Para apagar só um currículo, use <a href="curriculos.html">Meus currículos</a>. Limpar os dados de navegação do navegador também apaga tudo. Quer saber quem faz o JobFrame? <a href="sobre.html">Sobre o JobFrame</a>.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    document.getElementById('jf-apagar-tudo').addEventListener('click', async function () {
+      var ok = await JF.confirmar({ titulo: 'Apagar todos os dados?', texto: 'Currículos, cartas e preferências do JobFrame serão apagados deste navegador. Isso não pode ser desfeito.', ok: 'Apagar tudo', perigo: true });
+      if (!ok) return;
+      JF.dados.apagar();
+      try { ['jobframe-a11y', 'jobframe-a11y-prancha'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+      JF.avisar('Pronto. Nada do JobFrame ficou neste navegador.', 'sucesso');
+    });
+  </script>

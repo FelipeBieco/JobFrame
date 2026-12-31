@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://felipebieco.github.io/JobFrame/sitemap.xml

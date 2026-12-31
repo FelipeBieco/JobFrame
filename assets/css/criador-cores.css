@@ -1,0 +1,28 @@
+/* Cores e letras: o único estilo que muda de um projeto para outro. */
+:root {
+  --criador-fundo: var(--mesa);
+  --criador-cartao: var(--cartao);
+  --criador-texto: var(--tinta);
+  --criador-texto-suave: var(--tinta-suave);
+  --criador-linha: var(--linha);
+  --criador-linha-forte: var(--linha-forte);
+  --criador-destaque: var(--dourado-texto);
+  --criador-destaque-suave: #F1E6D3;
+  --criador-botao: var(--capa);
+  --criador-botao-texto: var(--sobre-capa);
+  --criador-detalhe: var(--dourado-texto);
+
+  --criador-faixa: var(--capa);
+  --criador-faixa-texto: var(--sobre-capa);
+  --criador-faixa-texto-suave: var(--sobre-capa-suave);
+  --criador-faixa-destaque: var(--dourado-claro);
+  --criador-faixa-detalhe: var(--ouro);
+
+  --criador-fonte-titulo: var(--fonte-titulo);
+  --criador-fonte-texto: var(--fonte-texto);
+  --criador-fonte-assinatura: var(--criador-fonte-titulo);
+}
+
+/* Na Libre Bodoni o J avança sobre o espaço: "O JobFrame" parecia uma palavra só. */
+.criador :is(h1, h2, h3) { word-spacing: 0.1em; }
+.criador-inicio :is(h3, .criador-projeto strong) { word-spacing: 0.2em; }

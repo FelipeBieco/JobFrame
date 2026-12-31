@@ -1,0 +1,93 @@
+<!--
+titulo: Carta de apresentação · JobFrame
+descricao: Monte uma carta de apresentação para cada vaga com os dados do seu currículo, parágrafo a parágrafo. Sem cadastro e sem enviar seus dados.
+previa: Carta de *apresentação*
+ativo: carta
+corpo: pagina-editor pagina-carta
+css: assets/css/editor.css assets/css/carta.css
+scripts: dados.js modelos.js exportar.js carta.js
+pular: Pular para a carta
+rodape: nao
+navInferior: nao
+-->
+  <main id="conteudo" tabindex="-1" class="ct-painel jf-fundo-escuro">
+    <h1 class="jf-visualmente-oculto">Carta de apresentação</h1>
+
+    <section class="ct-sem" id="jf-sem-curriculo" hidden aria-labelledby="ct-sem-titulo">
+      <p class="ct-sobre">Carta de apresentação</p>
+      <h2 class="ct-sem-titulo" id="ct-sem-titulo">A carta usa os dados do seu currículo.</h2>
+      <p>Ainda não há currículo neste aparelho. Crie um primeiro: nome, contatos e experiências entram na carta sozinhos.</p>
+      <p><a class="jf-botao jf-botao--primario" href="form.html">Criar meu currículo primeiro</a></p>
+    </section>
+
+    <div class="ct-faixa" id="ct-faixa" hidden>
+      <p class="ct-faixa-texto">Carta de <strong id="ct-faixa-titulo"></strong><span id="ct-faixa-sub"></span></p>
+      <button type="button" class="jf-botao jf-botao--secundario jf-botao--pequeno" data-acao="mostrar-versoes" aria-expanded="false" aria-controls="ct-esq">Trocar</button>
+    </div>
+
+    <aside class="ct-esq" id="ct-esq" aria-label="Versões e ordem da carta" hidden>
+      <h2 class="ct-sobre ct-esq-titulo">Uma carta para cada vaga</h2>
+      <ul class="ct-versoes" id="ct-versoes"></ul>
+      <div class="ct-sep"></div>
+      <h2 class="ct-sobre ct-esq-titulo" id="ct-ordem-titulo">Ordem da carta</h2>
+      <p class="ct-ordem-ajuda" id="ct-ordem-ajuda">Arraste para mudar a ordem, ou use as setas de cada parágrafo.</p>
+      <ol class="ct-ordem" id="ct-ordem" aria-labelledby="ct-ordem-titulo" aria-describedby="ct-ordem-ajuda"></ol>
+      <div class="ct-add" id="ct-add"></div>
+    </aside>
+
+    <section class="ct-mesa" id="ct-mesa" aria-label="Prévia da carta" tabindex="0" hidden>
+      <div class="ct-papel" id="ct-papel-caixa"><article class="ct-papel-escala" id="jf-carta-papel"></article></div>
+      <p class="ct-medidas" id="ct-medidas" aria-live="polite"></p>
+    </section>
+
+    <div class="ct-pilulas" id="ct-pilulas" role="group" aria-label="Parágrafos da carta" hidden></div>
+
+    <aside class="ct-ins" id="ct-ins" hidden>
+      <div class="ct-abas" role="tablist" aria-label="Carta">
+        <button type="button" role="tab" id="aba-escrever" aria-selected="true" aria-controls="ct-escrever" data-aba="escrever">Escrever</button>
+        <button type="button" role="tab" id="aba-enviar" aria-selected="false" aria-controls="ct-enviar" data-aba="enviar" tabindex="-1">Enviar</button>
+      </div>
+
+      <section class="ct-painel-aba" id="ct-escrever" role="tabpanel" aria-labelledby="aba-escrever">
+        <form id="jf-carta-form" novalidate>
+          <p class="ct-sobre" id="ct-parte-num"></p>
+          <h2 class="ct-titulo" id="ct-parte-titulo" tabindex="-1"></h2>
+          <p class="ct-ajuda" id="ct-parte-ajuda"></p>
+          <div id="ct-campos"></div>
+        </form>
+        <div class="ct-nav">
+          <button type="button" class="jf-botao jf-botao--secundario" data-acao="anterior"></button>
+          <button type="button" class="jf-botao jf-botao--primario" data-acao="proximo"></button>
+        </div>
+        <p class="ct-manual-link"><button type="button" class="jf-botao jf-botao--link" data-acao="manual">Escrever a carta inteira à mão</button></p>
+      </section>
+
+      <section class="ct-painel-aba" id="ct-enviar" role="tabpanel" aria-labelledby="aba-enviar" hidden>
+        <p class="ct-sobre">Conferir</p>
+        <h2 class="ct-titulo" id="ct-enviar-titulo" tabindex="-1">Pronta para o e-mail</h2>
+        <ul class="ct-conf" id="ct-conf"></ul>
+        <h3 class="ct-sobre ct-sub">E-mail pronto</h3>
+        <div class="ct-email">
+          <div class="ct-email-linha"><label for="c-para">Para</label><input type="email" id="c-para" data-c="emailPara" placeholder="o e-mail da vaga" autocomplete="off"></div>
+          <div class="ct-email-linha"><span>Assunto</span><output id="ct-assunto"></output></div>
+          <div class="ct-email-linha"><span>Anexos</span><span>currículo (PDF) · carta (PDF)</span></div>
+        </div>
+        <div class="ct-envio">
+          <button type="button" class="jf-botao jf-botao--primario ct-largo" data-acao="copiar">Copiar assunto e texto</button>
+          <a class="jf-botao jf-botao--secundario ct-largo" id="ct-mailto" href="mailto:">Abrir no meu e-mail</a>
+          <div class="ct-envio-3">
+            <button type="button" class="jf-botao jf-botao--secundario" data-acao="pdf">Carta em PDF</button>
+            <button type="button" class="jf-botao jf-botao--secundario" data-acao="word">Carta em Word</button>
+            <button type="button" class="jf-botao jf-botao--secundario" data-acao="pdf-cv">Currículo em PDF</button>
+          </div>
+        </div>
+        <p class="ct-enviada" id="ct-enviada"></p>
+      </section>
+    </aside>
+
+    <nav class="ct-barra" id="ct-barra" aria-label="Navegar pela carta" hidden>
+      <button type="button" class="jf-botao jf-botao--secundario" data-acao="anterior" aria-label="Parágrafo anterior">←</button>
+      <button type="button" class="jf-botao jf-botao--secundario" data-acao="alternar-aba" id="ct-barra-aba">Enviar</button>
+      <button type="button" class="jf-botao jf-botao--primario" data-acao="proximo" id="ct-barra-proximo"></button>
+    </nav>
+  </main>

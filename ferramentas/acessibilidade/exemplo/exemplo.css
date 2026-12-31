@@ -1,0 +1,18 @@
+/* CSS do "outro projeto", de propósito diferente da Menthoria (sem tokens HSL, sem reset). */
+body { margin: 0; font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+.topo { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #fff; border-bottom: 1px solid #e2e8f0; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.topo button { display: inline-flex; align-items: center; padding: 0.4rem 0.8rem; border: 1px solid #0f766e; border-radius: 6px; background: #fff; color: #0f766e; cursor: pointer; }
+a { color: #0f766e; }
+.conteudo { max-width: 52rem; margin: 2rem auto; padding: 0 1.5rem; }
+h1 { font-size: 2rem; }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.cartao { padding: 1rem; border-radius: 12px; background: linear-gradient(135deg, #ccfbf1, #e0f2fe); }
+.cartao h2 { margin: 0 0 0.5rem; font-size: 1.1rem; color: #b91c1c; }
+textarea { display: block; width: 100%; margin-top: 0.5rem; font: inherit; padding: 0.5rem; }
+.seletor-idioma { width: 100%; min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1.5px solid #99f6e4; border-radius: 12px; font: inherit; background: #fff; }
+.pular { position: absolute; top: -4rem; left: 0.5rem; z-index: 10; padding: 0.5rem 1rem; background: #fff; }
+.pular:focus { top: 0.5rem; }
+.fileira { overflow-x: auto; margin-bottom: 1rem; padding: 0.75rem 0; background: #e2e8f0; }
+.fileira div { width: 70rem; }
+:root { --cor-principal: #e97113; }
